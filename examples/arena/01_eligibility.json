@@ -1,0 +1,20 @@
+{
+  "source": "def eligible(age: int) -> bool:\n    return age >= 18\n",
+  "specification": "Eligible starting at 18.",
+  "entrants": [
+    {
+      "label": "Happy-path suite",
+      "kind": "imported",
+      "tests": "from solution import eligible\ndef test_adult():\n    assert eligible(21) is True\n"
+    },
+    {
+      "label": "Boundary suite",
+      "kind": "imported",
+      "tests": "from solution import eligible\ndef test_edges():\n    assert eligible(17) is False\n    assert eligible(18) is True\n    assert eligible(19) is True\n"
+    }
+  ],
+  "trials": 1,
+  "max_mutants": 30,
+  "timeout": 20,
+  "workers": 2
+}

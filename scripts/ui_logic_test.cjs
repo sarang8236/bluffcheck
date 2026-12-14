@@ -1,0 +1,20 @@
+// Tests the actual pure UI rendering functions without requiring a browser.
+const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict');
+const code=fs.readFileSync('bluffcheck/web/app.js','utf8').split("document.addEventListener('submit'")[0];
+const ctx=vm.createContext({console});vm.runInContext(code,ctx);
+const run=s=>vm.runInContext(s,ctx);
+assert(!run('newRun()').includes('Weak tests'));
+assert(!run('newRun()').includes('Strong tests'));
+assert(run('newRun()').includes('Check folder'));
+assert(run('newRun()').includes('value="100" checked'));
+assert.equal(run(`pathValue('  "C:\\\\Projects\\\\my-app"  ')`),'C:\\Projects\\my-app');
+run(`report={id:'b',project:'app <script>',project_path:'/local/app',configuration:{scope:'.'},scoring_policy:'x',status:'completed',score:50,eligible:2,created_at:2,counts:{killed:1,survived:1,timed_out:1},results:[{file:'a.py',status:'killed'},{file:'a.py',status:'survived'},{file:'b.py',status:'timed_out'}]};history=[{id:'a',project:'app',project_path:'/local/app',configuration:{scope:'.'},scoring_policy:'x',status:'completed',score:20,created_at:1},report]`);
+assert(run('findingsPage()').includes('app &lt;script&gt;'));
+assert.equal(run('fileStats(report)[0].survived'),1);
+assert(run('comparison(report)').includes('+30 percentage points'));
+assert.equal(run('comparison({...report,project_path:"/another/app"})'),'');
+assert.equal(run('comparison({...report,configuration:{scope:"src"}})'),'');
+assert.equal(run('projectList().length'),1);
+assert(run('projectsPage()').includes('Run again'));
+assert(run('overview()').includes('Review findings'));
+console.log('13 UI logic assertions passed (not browser end-to-end).');

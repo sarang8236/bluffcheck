@@ -1,0 +1,25 @@
+{
+  "source": "def double(n):\n    return n * 2\n",
+  "specification": "Double any integer.",
+  "entrants": [
+    {
+      "label": "Wrong expected behavior",
+      "kind": "imported",
+      "tests": "from solution import double\ndef test_wrong():\n    assert double(4)==9\n"
+    },
+    {
+      "label": "Valid suite",
+      "kind": "imported",
+      "tests": "from solution import double\ndef test_right():\n    assert double(4)==8\n    assert double(-3)==-6\n"
+    },
+    {
+      "label": "Skipped only",
+      "kind": "imported",
+      "tests": "import pytest\nfrom solution import double\n@pytest.mark.skip(reason=\"demo\")\ndef test_skip():\n    assert double(4)==8\n"
+    }
+  ],
+  "trials": 1,
+  "max_mutants": 30,
+  "timeout": 20,
+  "workers": 2
+}

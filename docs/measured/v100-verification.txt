@@ -1,0 +1,22 @@
+BluffCheck 1.0.0 verification — Linux, Python 3.13.5
+........................................................................ [ 78%]
+....................                                                     [100%]
+92 passed in 185.25s (0:03:05)
+
+Frontend: 76 logic assertions passed (13 core, 14 labs, 8 Git, 11 repair, 12 Turbo, 18 Arena); all JS syntax checks passed.
+warehouse {'status': 'completed', 'score': 66.67, 'coverage': 100.0, 'counts': {'killed': 2, 'survived': 1}, 'selected': 3, 'omitted': 0}
+duplicate_detection {'status': 'completed', 'score': 100.0, 'coverage': 100.0, 'counts': {'killed': 2}, 'selected': 2, 'omitted': 0}
+identity_drift {'status': 'completed', 'score': 0.0, 'coverage': 100.0, 'counts': {'execution_error': 3, 'survived': 1}, 'selected': 4, 'omitted': 0}
+fixture_error {'status': 'completed', 'score': None, 'coverage': 100.0, 'counts': {'execution_error': 2}, 'selected': 2, 'omitted': 0}
+no_mutations {'status': 'completed', 'score': None, 'coverage': 100.0, 'counts': {}, 'selected': 0, 'omitted': 0}
+unicode_boundary {'status': 'completed', 'score': 100.0, 'coverage': 100.0, 'counts': {'killed': 6}, 'selected': 6, 'omitted': 0}
+broken_baseline {'status': 'baseline_failed', 'score': None, 'coverage': None, 'counts': {}, 'selected': None, 'omitted': None}
+07_shipping.json {'Basic suite': 44.44, 'Boundary suite': 100.0}
+08_sign.json {'Basic suite': 25.0, 'Boundary suite': 100.0}
+All nine deterministic release scenarios passed.
+
+Python wheel built: bluffcheck-1.0.0-py3-none-any.whl; assets and ZIP integrity checked.
+Live HTTP smoke: /, /api/v1/health, /assets/app.js, /openapi.json all 200.
+Browser: ERR_BLOCKED_BY_ADMINISTRATOR; no E2E pass claimed. Windows and live Ollama/CI remain unverified.
+
+Actual v0.9.1 archive upgrade and rollback: PASS. Managed file checksums match; .venv, .git and user-file markers preserved.

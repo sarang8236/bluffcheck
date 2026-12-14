@@ -1,0 +1,17 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const files=['app.js','labs.js','repair.js'].map(n=>fs.readFileSync('bluffcheck/web/'+n,'utf8').split("document.addEventListener('submit'")[0]);
+const ctx=vm.createContext({console});vm.runInContext(files.join('\n'),ctx);const run=s=>vm.runInContext(s,ctx);
+assert(run('repairPage()').includes('No surviving mutations'));
+run(`report={id:'r',project:'<script>',project_path:'C:/app',status:'completed',results:[{id:'a',status:'survived',file:'a.py',line:2,function:'f',operator:'comparison',original:'age >= 18',replacement:'(age > 18)'},{id:'b',status:'killed',file:'b.py'}]}`);
+assert(run('repairPage()').includes('&lt;script&gt;'));
+assert(run('repairPage()').includes('age &gt;= 18'));
+assert(!run('repairPage()').includes('b.py'));
+assert(run('repairPage()').includes('name="trust_project"'));
+assert(run('repairResult({status:"completed",result:{status:"inconclusive",verified:false,reason:"<unsafe>"}})').includes('&lt;unsafe&gt;'));
+assert(!run('repairResult({status:"completed",result:{status:"inconclusive",verified:false}})').includes('Download patch'));
+run(`labOutput.repair={status:'completed',result:{status:'verified',verified:true,file:'a.py',function:'f',mutant_id:'a',test_path:'test_f.py',test_code:'<script>',attempted_inputs:8,parameters:['age'],witness:{inputs:[18],original:{value:true,type:'bool'},mutant:{value:false,type:'bool'}}}}`);
+assert(run('repairPage()').includes('Download patch'));
+assert(run('repairPage()').includes('&lt;script&gt;'));
+assert(run('repairPage()').includes('age = 18'));
+assert(!run('repairResult({...labOutput.repair,status:"cancelled"})').includes('Download patch'));
+console.log('11 repair UI logic assertions passed (not browser end-to-end).');

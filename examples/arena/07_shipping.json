@@ -1,0 +1,20 @@
+{
+  "source": "def fee(weight):\n    return 0 if weight >= 10 else 5\n",
+  "specification": "Free shipping for weight 10 and above; otherwise 5.",
+  "entrants": [
+    {
+      "label": "Basic suite",
+      "kind": "imported",
+      "tests": "from solution import fee\ndef test_light():\n    assert fee(3)==5\n"
+    },
+    {
+      "label": "Boundary suite",
+      "kind": "imported",
+      "tests": "from solution import fee\ndef test_edges():\n    assert fee(9)==5\n    assert fee(10)==0\n    assert fee(11)==0\n"
+    }
+  ],
+  "trials": 1,
+  "max_mutants": 30,
+  "timeout": 20,
+  "workers": 2
+}

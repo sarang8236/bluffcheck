@@ -1,0 +1,24 @@
+// Exercise actual UI rendering and escaping without a browser.
+const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict');
+const core=fs.readFileSync('bluffcheck/web/app.js','utf8').split("document.addEventListener('submit'")[0];
+const lab=fs.readFileSync('bluffcheck/web/labs.js','utf8').split("document.addEventListener('submit'")[0];
+const ctx=vm.createContext({console});vm.runInContext(core+'\n'+lab,ctx);const run=s=>vm.runInContext(s,ctx);
+assert(run('labsHome()').includes('Flaky Test Detector'));
+assert(run('toolPage("playground")').includes('name="trust_project"'));
+assert(run('toolPage("mirror")').includes('focused'));
+assert(!run('toolPage("xray")').includes('name="trust_project"'));
+assert(run('toolPage("benchmark")').includes('Mutation limit'));
+run(`report={id:'r',project:'<script>',status:'completed',score:50,eligible:2,coverage:100,counts:{killed:1,survived:1},results:[{id:'m1',file:'a.py',line:1,operator:'comparison',status:'survived',original:'x >= 18',replacement:'(x > 18)'},{id:'m2',file:'a.py',line:2,operator:'arithmetic',status:'killed',original:'x+1',replacement:'x-1'}],source_snapshots:{'a.py':'x >= 18\\n<script>'}}`);
+assert(run('operatorPage()').includes('comparison'));
+assert(run('operatorPage()').includes('&lt;script&gt;'));
+assert(run('heatPage()').includes('&lt;script&gt;'));
+run('heatLine=1');assert(run('heatPage()').includes('data-inspect="m1"'));
+run(`report.source_snapshots={}`);assert(run('heatPage()').includes('recorded mutation expressions only'));
+run(`graphData={nodes:[{id:'a.py',module:'a',functions:2},{id:'b.py',module:'b',functions:0}],edges:[{source:'a.py',target:'b.py'}],method:'static',warnings:[]};graphSelected='a.py'`);
+assert(run('graphView()').includes('Imports: b.py'));
+run(`labOutput.benchmark={status:'completed',result:{note:'measured',trials:[{workers:1,duration:2,score:50,selected:2,throughput:1,peak_rss_mib:43,speedup:1,comparable:true,status:'completed'}]}}`);
+assert(run('labResult("benchmark")').includes('43 MiB'));
+run(`labOutput.flaky={status:'completed',result:{runs:[{state:'completed',exit_code:0,duration:1,tests:{passed:1}}],requested:2,findings:[{test:'test_case',outcomes:[{run:1,outcome:'passed'},{run:2,outcome:'failed'}]}],note:'observed'}}`);
+assert(run('labResult("flaky")').includes('test_case'));
+assert(run('exportLinks(report)').includes('format=pdf'));
+console.log('14 engineering UI logic assertions passed (not browser end-to-end).');

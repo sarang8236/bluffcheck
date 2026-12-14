@@ -1,0 +1,2 @@
+# Preserve release-manifest bytes across Windows and Linux checkouts.
+* -text

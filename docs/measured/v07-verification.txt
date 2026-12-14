@@ -1,0 +1,9 @@
+BluffCheck 0.7.0 verification — Linux / Python 3.13.5
+Python: 62 passed in 121.90s (56 original + 6 new)
+Node: 13 core + 14 lab + 8 Git + 11 repair UI logic assertions passed
+JavaScript syntax: checked
+Package: bluffcheck-0.7.0-py3-none-any.whl built, repair UI and brand assets present
+Demo: 25% -> 75% mutation score, 100% coverage both, git apply --check and git apply passed
+Browser: net::ERR_BLOCKED_BY_ADMINISTRATOR for localhost navigation; not verified end-to-end
+Windows launchers: not tested here
+Proof Sheet base stylesheet: byte-for-byte unchanged

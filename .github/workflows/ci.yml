@@ -1,0 +1,51 @@
+name: BluffCheck CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.12']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest -q
+      - run: node --check bluffcheck/web/app.js
+      - run: node --check bluffcheck/web/labs.js
+      - run: node --check bluffcheck/web/git.js
+      - run: node scripts/ui_logic_test.cjs
+      - run: node scripts/lab_ui_test.cjs
+      - run: node scripts/git_ui_test.cjs
+      - run: node --check bluffcheck/web/repair.js
+      - run: node --check bluffcheck/web/turbo.js
+      - run: node scripts/repair_ui_test.cjs
+      - run: node scripts/turbo_ui_test.cjs
+      - run: node --check bluffcheck/web/arena.js
+      - run: node scripts/arena_ui_test.cjs
+      - run: node scripts/redesign_ui_test.cjs
+  mutation-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e .
+      - name: Verify strong example gate
+        run: bluffcheck run examples/strong --trust-project --min-score 100 --summary "$GITHUB_STEP_SUMMARY"

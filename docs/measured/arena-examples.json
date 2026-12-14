@@ -1,0 +1,547 @@
+[
+  {
+    "example": "01_eligibility.json",
+    "selected_mutants": 4,
+    "omitted": 0,
+    "entrants": [
+      {
+        "label": "Happy-path suite",
+        "status": "complete",
+        "score": 25.0,
+        "coverage": 100.0,
+        "trials": [
+          {
+            "status": "completed",
+            "complete": true,
+            "matched_plan": true,
+            "score": 25.0,
+            "engine_score": 25.0,
+            "detection_floor": 25.0,
+            "killed": 1,
+            "unresolved": 0,
+            "counts": {
+              "killed": 1,
+              "survived": 3
+            },
+            "coverage": 100.0,
+            "duration": 6.36,
+            "baseline_tests": {
+              "tests": 1,
+              "passed": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "baseline_output": "",
+            "warnings": [],
+            "statuses": {
+              "33f3aecf44cbf1e8": "killed",
+              "84dd8f08f37c22ef": "survived",
+              "bd96f5f58e7a4724": "survived",
+              "c38f1b1d8c1a6754": "survived"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Boundary suite",
+        "status": "complete",
+        "score": 100.0,
+        "coverage": 100.0,
+        "trials": [
+          {
+            "status": "completed",
+            "complete": true,
+            "matched_plan": true,
+            "score": 100.0,
+            "engine_score": 100.0,
+            "detection_floor": 100.0,
+            "killed": 4,
+            "unresolved": 0,
+            "counts": {
+              "killed": 4
+            },
+            "coverage": 100.0,
+            "duration": 5.777,
+            "baseline_tests": {
+              "tests": 1,
+              "passed": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "baseline_output": "",
+            "warnings": [],
+            "statuses": {
+              "33f3aecf44cbf1e8": "killed",
+              "84dd8f08f37c22ef": "killed",
+              "bd96f5f58e7a4724": "killed",
+              "c38f1b1d8c1a6754": "killed"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "example": "02_arithmetic.json",
+    "selected_mutants": 5,
+    "omitted": 0,
+    "entrants": [
+      {
+        "label": "Single input",
+        "status": "complete",
+        "score": 80.0,
+        "coverage": 100.0,
+        "trials": [
+          {
+            "status": "completed",
+            "complete": true,
+            "matched_plan": true,
+            "score": 80.0,
+            "engine_score": 80.0,
+            "detection_floor": 80.0,
+            "killed": 4,
+            "unresolved": 0,
+            "counts": {
+              "survived": 1,
+              "killed": 4
+            },
+            "coverage": 100.0,
+            "duration": 6.936,
+            "baseline_tests": {
+              "tests": 1,
+              "passed": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "baseline_output": "",
+            "warnings": [],
+            "statuses": {
+              "4475e949bfd3c64e": "survived",
+              "63502d18eb84b290": "killed",
+              "7c0c1550f96eb1af": "killed",
+              "86511f88022c487d": "killed",
+              "d7d804fb2086565c": "killed"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Diverse inputs",
+        "status": "complete",
+        "score": 100.0,
+        "coverage": 100.0,
+        "trials": [
+          {
+            "status": "completed",
+            "complete": true,
+            "matched_plan": true,
+            "score": 100.0,
+            "engine_score": 100.0,
+            "detection_floor": 100.0,
+            "killed": 5,
+            "unresolved": 0,
+            "counts": {
+              "killed": 5
+            },
+            "coverage": 100.0,
+            "duration": 6.945,
+            "baseline_tests": {
+              "tests": 1,
+              "passed": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "baseline_output": "",
+            "warnings": [],
+            "statuses": {
+              "4475e949bfd3c64e": "killed",
+              "63502d18eb84b290": "killed",
+              "7c0c1550f96eb1af": "killed",
+              "86511f88022c487d": "killed",
+              "d7d804fb2086565c": "killed"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "example": "03_boolean.json",
+    "selected_mutants": 2,
+    "omitted": 0,
+    "entrants": [
+      {
+        "label": "Positive only",
+        "status": "complete",
+        "score": 50.0,
+        "coverage": 100.0,
+        "trials": [
+          {
+            "status": "completed",
+            "complete": true,
+            "matched_plan": true,
+            "score": 50.0,
+            "engine_score": 50.0,
+            "detection_floor": 50.0,
+            "killed": 1,
+            "unresolved": 0,
+            "counts": {
+              "killed": 1,
+              "survived": 1
+            },
+            "coverage": 100.0,
+            "duration": 3.657,
+            "baseline_tests": {
+              "tests": 1,
+              "passed": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "baseline_output": "",
+            "warnings": [],
+            "statuses": {
+              "405b7eba1b019b34": "killed",
+              "bd2a096cc2b99285": "survived"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Truth table",
+        "status": "complete",
+        "score": 100.0,
+        "coverage": 100.0,
+        "trials": [
+          {
+            "status": "completed",
+            "complete": true,
+            "matched_plan": true,
+            "score": 100.0,
+            "engine_score": 100.0,
+            "detection_floor": 100.0,
+            "killed": 2,
+            "unresolved": 0,
+            "counts": {
+              "killed": 2
+            },
+            "coverage": 100.0,
+            "duration": 3.483,
+            "baseline_tests": {
+              "tests": 1,
+              "passed": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "baseline_output": "",
+            "warnings": [],
+            "statuses": {
+              "405b7eba1b019b34": "killed",
+              "bd2a096cc2b99285": "killed"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "example": "04_unicode.json",
+    "selected_mutants": 7,
+    "omitted": 0,
+    "entrants": [
+      {
+        "label": "Gold only",
+        "status": "complete",
+        "score": 100.0,
+        "coverage": 71.43,
+        "trials": [
+          {
+            "status": "completed",
+            "complete": true,
+            "matched_plan": true,
+            "score": 100.0,
+            "engine_score": 100.0,
+            "detection_floor": 100.0,
+            "killed": 7,
+            "unresolved": 0,
+            "counts": {
+              "killed": 7
+            },
+            "coverage": 71.43,
+            "duration": 9.606,
+            "baseline_tests": {
+              "tests": 1,
+              "passed": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "baseline_output": "",
+            "warnings": [],
+            "statuses": {
+              "375de47c2a08ce9a": "killed",
+              "557069799d8758e1": "killed",
+              "c1dea6ca5fe249b8": "killed",
+              "21cd9c872c951a10": "killed",
+              "6ff0bf590be66238": "killed",
+              "7d2a9487929787db": "killed",
+              "ed35e8b59a6f52e8": "killed"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Both paths",
+        "status": "complete",
+        "score": 100.0,
+        "coverage": 100.0,
+        "trials": [
+          {
+            "status": "completed",
+            "complete": true,
+            "matched_plan": true,
+            "score": 100.0,
+            "engine_score": 100.0,
+            "detection_floor": 100.0,
+            "killed": 7,
+            "unresolved": 0,
+            "counts": {
+              "killed": 7
+            },
+            "coverage": 100.0,
+            "duration": 8.904,
+            "baseline_tests": {
+              "tests": 1,
+              "passed": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "baseline_output": "",
+            "warnings": [],
+            "statuses": {
+              "375de47c2a08ce9a": "killed",
+              "557069799d8758e1": "killed",
+              "c1dea6ca5fe249b8": "killed",
+              "21cd9c872c951a10": "killed",
+              "6ff0bf590be66238": "killed",
+              "7d2a9487929787db": "killed",
+              "ed35e8b59a6f52e8": "killed"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "example": "05_invalid_suite.json",
+    "selected_mutants": 4,
+    "omitted": 0,
+    "entrants": [
+      {
+        "label": "Wrong expected behavior",
+        "status": "incomplete",
+        "score": null,
+        "coverage": null,
+        "trials": [
+          {
+            "status": "baseline_failed",
+            "complete": false,
+            "matched_plan": false,
+            "score": null,
+            "engine_score": null,
+            "detection_floor": null,
+            "killed": 0,
+            "unresolved": 4,
+            "counts": {},
+            "coverage": null,
+            "duration": 1.775,
+            "baseline_tests": {
+              "tests": 1,
+              "passed": 0,
+              "failures": 1,
+              "errors": 0,
+              "skipped": 0
+            },
+            "baseline_output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________________________________ test_wrong __________________________________\n\n    def test_wrong():\n>       assert double(4)==9\nE       assert 8 == 9\nE        +  where 8 = double(4)\n\ntest_solution.py:3: AssertionError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_wrong - assert 8 == 9\n1 failed in 0.03s\n",
+            "warnings": [
+              "Baseline must contain at least one passing test and a valid test report."
+            ],
+            "statuses": {}
+          }
+        ]
+      },
+      {
+        "label": "Valid suite",
+        "status": "complete",
+        "score": 100.0,
+        "coverage": 100.0,
+        "trials": [
+          {
+            "status": "completed",
+            "complete": true,
+            "matched_plan": true,
+            "score": 100.0,
+            "engine_score": 100.0,
+            "detection_floor": 100.0,
+            "killed": 4,
+            "unresolved": 0,
+            "counts": {
+              "killed": 4
+            },
+            "coverage": 100.0,
+            "duration": 5.254,
+            "baseline_tests": {
+              "tests": 1,
+              "passed": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "baseline_output": "",
+            "warnings": [],
+            "statuses": {
+              "673872e3cad376c4": "killed",
+              "89c87d2c2b3f5921": "killed",
+              "c5d836414fcd2b9a": "killed",
+              "e8aa67bde079f631": "killed"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Skipped only",
+        "status": "incomplete",
+        "score": null,
+        "coverage": null,
+        "trials": [
+          {
+            "status": "baseline_failed",
+            "complete": false,
+            "matched_plan": false,
+            "score": null,
+            "engine_score": null,
+            "detection_floor": null,
+            "killed": 0,
+            "unresolved": 4,
+            "counts": {},
+            "coverage": null,
+            "duration": 1.892,
+            "baseline_tests": {
+              "tests": 1,
+              "passed": 0,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 1
+            },
+            "baseline_output": "s                                                                        [100%]\n1 skipped in 0.02s\n",
+            "warnings": [
+              "Baseline must contain at least one passing test and a valid test report."
+            ],
+            "statuses": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "example": "06_timeout.json",
+    "selected_mutants": 8,
+    "omitted": 0,
+    "entrants": [
+      {
+        "label": "Positive",
+        "status": "incomplete",
+        "score": null,
+        "coverage": 100.0,
+        "trials": [
+          {
+            "status": "completed",
+            "complete": false,
+            "matched_plan": true,
+            "score": null,
+            "engine_score": 83.33,
+            "detection_floor": 62.5,
+            "killed": 5,
+            "unresolved": 2,
+            "counts": {
+              "killed": 5,
+              "survived": 1,
+              "timed_out": 2
+            },
+            "coverage": 100.0,
+            "duration": 11.975,
+            "baseline_tests": {
+              "tests": 1,
+              "passed": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "baseline_output": "",
+            "warnings": [],
+            "statuses": {
+              "16353982d7c82f60": "killed",
+              "5be4ce689216ef0a": "killed",
+              "9c886f749449b4f9": "killed",
+              "f1db5bbc0ae5bce3": "killed",
+              "9e71a947b059e5e9": "survived",
+              "aa0bc3ce03e1762b": "timed_out",
+              "d0d254b010d4289d": "timed_out",
+              "3bef1ea6af9d448f": "killed"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Both paths",
+        "status": "incomplete",
+        "score": null,
+        "coverage": 100.0,
+        "trials": [
+          {
+            "status": "completed",
+            "complete": false,
+            "matched_plan": true,
+            "score": null,
+            "engine_score": 83.33,
+            "detection_floor": 62.5,
+            "killed": 5,
+            "unresolved": 2,
+            "counts": {
+              "killed": 5,
+              "survived": 1,
+              "timed_out": 2
+            },
+            "coverage": 100.0,
+            "duration": 11.642,
+            "baseline_tests": {
+              "tests": 1,
+              "passed": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "baseline_output": "",
+            "warnings": [],
+            "statuses": {
+              "16353982d7c82f60": "killed",
+              "5be4ce689216ef0a": "killed",
+              "9c886f749449b4f9": "killed",
+              "f1db5bbc0ae5bce3": "killed",
+              "9e71a947b059e5e9": "survived",
+              "aa0bc3ce03e1762b": "timed_out",
+              "d0d254b010d4289d": "timed_out",
+              "3bef1ea6af9d448f": "killed"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

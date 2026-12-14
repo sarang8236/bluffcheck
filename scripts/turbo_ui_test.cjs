@@ -1,0 +1,18 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const files=['app.js','labs.js','turbo.js'].map(n=>fs.readFileSync('bluffcheck/web/'+n,'utf8').split("document.addEventListener('submit'")[0]);
+const ctx=vm.createContext({console});vm.runInContext(files.join('\n'),ctx);const run=s=>vm.runInContext(s,ctx);
+assert(run('turboPage()').includes('Run comparison'));
+assert(run('turboPage()').includes('trust_project'));
+assert(run('turboPage()').includes('id="turbo-review" disabled'));
+assert(run('newRun()').includes('id="reuse-cache" name="reuse_cache" type="checkbox" disabled'));
+run('draft={turbo:true,reuse_cache:true}');assert(run('newRun()').includes('name="turbo" type="checkbox" checked'));
+assert(run('turboResult({error:"<script>"})').includes('&lt;script&gt;'));
+run(`labOutput.turbo={status:'completed',result:{trials:[{label:'Standard',duration:2,score:50,comparable:true,speedup:1,turbo:{}},{label:'Fast',duration:1,score:100,comparable:false,differences:[{id:'<bad>',standard:'survived',trial:'killed'}],turbo:{cache_hits:1}}],note:'<note>'}}`);
+assert(run('turboPage()').includes('Not comparable'));
+assert(run('turboPage()').includes('&lt;bad&gt;'));
+assert(run('turboPage()').includes('1 cache hits'));
+assert(run('turboPage()').includes('&lt;note&gt;'));
+run(`report={id:'1',project:'<bad>',status:'completed',turbo:{cache_hits:2,executed_mutants:0,prioritized_mutants:2,fallback_mutants:0,note:'feedback only'}}`);
+assert(run('turboPage()').includes('&lt;bad&gt;'));
+assert(run('turboEvidence(report)').includes('2 cached outcomes'));
+console.log('12 Turbo UI logic assertions passed (not browser end-to-end).');

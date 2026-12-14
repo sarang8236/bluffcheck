@@ -1,0 +1,9 @@
+BluffCheck 0.8.0 verification — Linux / Python 3.13.5
+Original suite: 62 passed (106.05 s)
+Combined suite: 71 passed (177.22 s)
+Post-suite defensive cache and JUnit guards: 3 unit checks passed; 3 integration checks passed (37.66 s).
+Frontend logic: 58 assertions (13 base + 14 lab + 8 Git + 11 repair + 12 Turbo); all passed. Node syntax checks passed.
+Examples: six standard analyses completed; see v08-turbo-examples.json.
+Final shipping experiment (single sequential trial, 5/10 mutations): standard 8.466 s; cold 11.606 s; warm 2.459 s. Same selected outcomes, score 80%, five omitted. Warm 5 cache hits, 3.44x measured vs standard. Cold 0.73x speedup (slower). Timing is not a universal claim.
+Browser smoke: Chromium Page.goto returned net::ERR_BLOCKED_BY_ADMINISTRATOR on localhost. Browser interactions and Windows scripts unverified here.
+Upgrade tests: 3 passed; real v0.7 archive upgraded and rolled back, .venv and .git markers preserved, release manifest updated/restored. Final wheel built.

@@ -1,0 +1,27 @@
+# Turbo engine — local feedback and measured optimization
+
+## Modes
+
+**Standard** remains the default and required for CLI/CI quality gates. Its mutation engine, classification and scoring denominator are unchanged. **Turbo feedback** is optional in New analysis → Advanced settings or `--turbo`. The user must consent to trusted local execution. Turbo runs a fresh baseline under Coverage.py and a small internal pytest plugin. It records per-test coverage contexts (pytest node IDs), indexes each file and line, and uses stable partitioning to place mapped tests first. No test is intentionally deselected. Each priority group is tested once against a fresh copy of the original project before use; if that check changes baseline outcomes or fails, the group falls back to ordinary full-suite execution. Turbo stops after the first failure; it requires an observed failure from a baseline-passing test for a fast kill. Prioritized survivors and abnormal execution errors are rerun in ordinary ordering. Timeouts stay unresolved. The ordering validation is not a proof of equivalence for mutants, and fail-fast may omit later failures or fixture errors. For CI use standard mode. It is possible for cold Turbo to be slower than standard.
+
+## Cache
+
+Opt in separately with `--reuse-cache` or its UI checkbox. Every analysis still copies the source and runs the baseline. A SHA-256 fingerprint includes all files in the frozen copied snapshot (including tests and non-Python fixtures), original root path, configuration, engine/plugin source hashes, Python executable/version, installed distribution names/versions, selected environment variables and observed baseline outcomes. Per-mutant keys include mutation identity and mapped test priorities. Results are written atomically, only killed/survived results are reused, and malformed entries or entries inconsistent with fresh baseline classification are ignored. Original code expressions and raw pytest output are not stored in cache; test identifiers and outcomes are stored. Each entry is capped at 256 KiB; best-effort LRU pruning retains at most 1,000 entries and 64 MiB after a run. Default location is `~/.bluffcheck/turbo-cache` (Windows `%USERPROFILE%\.bluffcheck\turbo-cache`). Stop the server before deleting that directory if you want to reset the cache; saved reports are in the separate `runs` folder. The `BLUFFCHECK_TURBO_CACHE` environment variable overrides the default directory.
+
+This is conservative **exact-snapshot reuse**, not cross-edit incremental caching. Any copied file change invalidates the whole fingerprint. External databases, APIs, clock, randomness, untracked external files, changed editable dependencies with unchanged version numbers and OS state can invalidate assumptions without changing the key. Cache only self-contained, deterministic projects; disable reuse for uncertain projects. No timeout, cancelled, invalid or execution-error result is cached. The cache is local and not tamper-proof. No new Python packages are needed.
+
+## Controlled comparison
+
+Open Turbo engine, select a trusted folder, choose 1–50 mutants, confirm, and run. The lab freezes one project snapshot and measures standard, Turbo cold and Turbo warm in sequence using two workers and a temporary cache. It compares selected mutation IDs, outcome statuses and baseline test outcomes. Speedup is displayed only when all selected outcomes match and are resolved; a capped run is still partial. One run per mode does not establish a stable performance claim. Wall clock includes copying, baseline, planning, priority checks, cache hashing, execution and cleanup. Actual performance depends on workload and host load. The JSON evidence includes outcome differences when detected. The lab result is downloadable but not permanently saved; normal analysis reports are saved as before.
+
+## Test Waste Detector
+
+Build a test-to-mutant detection matrix from complete standard JUnit outcomes. Require every baseline case to be present with comparable outcomes; missing, changed skips, incomplete runs, cached or Turbo results are excluded. Greedy Set Cover repeatedly chooses the test covering the largest number of still-uncovered observed kills (deterministic tie-break). It reports the chosen subset, potential overlap, tests with no observed kills, and groups with identical nonempty kill sets. It does not prove minimum cardinality, equivalence or safe test deletion. Tests can cover valuable behavior outside the evaluated mutants. No tests are changed or removed.
+
+## Equivalent mutant review
+
+Survivors can be reviewed; the only positive heuristic compares normalized expression ASTs for identical structure. Most real equivalent mutants will remain unknown. A surviving mutant or failed counterexample search is not proof of equivalence. No score denominator changes and no exclusions are applied automatically.
+
+## Limitations
+
+Coverage contexts can be absent or incomplete for threads, subprocesses, collection-time imports and external plugins; the engine falls back to ordinary ordering when no matching context exists. Coverage configurations or plugins that conflict with context switching may trigger a fresh standard baseline fallback. Priority validation adds overhead and timeouts are per subprocess. All code runs with your local permissions. This is not a sandbox. No remote public execution or new paid service has been added. The existing GitHub integration and AutoFix remain intact.

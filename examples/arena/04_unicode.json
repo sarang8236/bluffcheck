@@ -1,0 +1,20 @@
+{
+  "source": "def invoice(tier, amount):\n    match tier:\n        case \"gold\":\n            शुल्क = amount - 20\n        case _:\n            शुल्क = amount\n    return f\"₹{शुल्क + 5}\"\n",
+  "specification": "Gold discount 20, all customers pay fee 5.",
+  "entrants": [
+    {
+      "label": "Gold only",
+      "kind": "imported",
+      "tests": "from solution import invoice\ndef test_gold():\n    assert invoice(\"gold\",100)==\"₹85\"\n"
+    },
+    {
+      "label": "Both paths",
+      "kind": "imported",
+      "tests": "from solution import invoice\ndef test_paths():\n    assert invoice(\"gold\",100)==\"₹85\"\n    assert invoice(\"basic\",25)==\"₹30\"\n    assert invoice(\"gold\",20)==\"₹5\"\n"
+    }
+  ],
+  "trials": 1,
+  "max_mutants": 30,
+  "timeout": 20,
+  "workers": 2
+}

@@ -1,0 +1,13 @@
+BluffCheck 0.6.0 verification — local Linux / Python 3.13.5
+........................................................                 [100%]
+56 passed in 67.01s (0:01:07)
+13 UI logic assertions passed (not browser end-to-end).
+14 engineering UI logic assertions passed (not browser end-to-end).
+8 Git UI logic assertions passed
+JS syntax OK: bluffcheck/web/app.js
+JS syntax OK: bluffcheck/web/labs.js
+JS syntax OK: bluffcheck/web/git.js
+Wheel build: successful
+CI YAML: both workflow documents parsed locally
+GitHub CLI response mocked; no live GitHub Actions run
+Browser: net::ERR_BLOCKED_BY_ADMINISTRATOR; Windows not tested

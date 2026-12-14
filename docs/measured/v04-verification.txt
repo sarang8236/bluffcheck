@@ -1,0 +1,8 @@
+.............................................                            [100%]
+45 passed in 48.31s
+13 UI logic assertions passed (not browser end-to-end).
+14 engineering UI logic assertions passed (not browser end-to-end).
+JavaScript syntax: both files passed.
+Wheel: successfully built bluffcheck-0.4.0-py3-none-any.whl
+Sample PDF: 2 pages rendered and visually inspected.
+Browser: ERR_BLOCKED_BY_ADMINISTRATOR; live browser workflow not verified.

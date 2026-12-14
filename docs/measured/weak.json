@@ -1,0 +1,232 @@
+{
+  "engine_version": "0.2.0",
+  "scoring_policy": "junit-conservative-v2",
+  "project": "weak",
+  "configuration": {
+    "scope": ".",
+    "workers": 2,
+    "timeout": 25,
+    "max_mutants": 100,
+    "operators": [],
+    "ignore": []
+  },
+  "results": [
+    {
+      "id": "afb774de24e1f7dc",
+      "file": "calculator.py",
+      "line": 2,
+      "column": 11,
+      "function": "add",
+      "operator": "arithmetic",
+      "original": "a + b",
+      "replacement": "(a - b)",
+      "start": 26,
+      "end": 31,
+      "status": "survived",
+      "execution": {
+        "state": "completed",
+        "exit_code": 0,
+        "duration": 1.707,
+        "output": "..                                                                       [100%]\n2 passed in 0.01s\n",
+        "tests": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 2,
+          "case_ids": [
+            "test_calculator::test_add",
+            "test_calculator::test_eligible"
+          ],
+          "skipped_ids": []
+        }
+      }
+    },
+    {
+      "id": "eeaf2c4ef134798d",
+      "file": "calculator.py",
+      "line": 2,
+      "column": 11,
+      "function": "add",
+      "operator": "return",
+      "original": "a + b",
+      "replacement": "(None)",
+      "start": 26,
+      "end": 31,
+      "status": "killed",
+      "execution": {
+        "state": "completed",
+        "exit_code": 1,
+        "duration": 1.801,
+        "output": "F.                                                                       [100%]\n=================================== FAILURES ===================================\n___________________________________ test_add ___________________________________\n\n    def test_add():\n>       assert add(0, 0) == 0\nE       assert None == 0\nE        +  where None = add(0, 0)\n\ntest_calculator.py:4: AssertionError\n=========================== short test summary info ============================\nFAILED test_calculator.py::test_add - assert None == 0\n1 failed, 1 passed in 0.03s\n",
+        "tests": {
+          "tests": 2,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 1,
+          "case_ids": [
+            "test_calculator::test_add",
+            "test_calculator::test_eligible"
+          ],
+          "skipped_ids": []
+        }
+      }
+    },
+    {
+      "id": "04464e2c4320be96",
+      "file": "calculator.py",
+      "line": 5,
+      "column": 11,
+      "function": "eligible",
+      "operator": "return",
+      "original": "age >= 18",
+      "replacement": "(None)",
+      "start": 63,
+      "end": 72,
+      "status": "killed",
+      "execution": {
+        "state": "completed",
+        "exit_code": 1,
+        "duration": 1.351,
+        "output": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n________________________________ test_eligible _________________________________\n\n    def test_eligible():\n>       assert eligible(30)\nE       assert None\nE        +  where None = eligible(30)\n\ntest_calculator.py:7: AssertionError\n=========================== short test summary info ============================\nFAILED test_calculator.py::test_eligible - assert None\n1 failed, 1 passed in 0.02s\n",
+        "tests": {
+          "tests": 2,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 1,
+          "case_ids": [
+            "test_calculator::test_add",
+            "test_calculator::test_eligible"
+          ],
+          "skipped_ids": []
+        }
+      }
+    },
+    {
+      "id": "088a14080f2de8b6",
+      "file": "calculator.py",
+      "line": 5,
+      "column": 18,
+      "function": "eligible",
+      "operator": "constant",
+      "original": "18",
+      "replacement": "(19)",
+      "start": 70,
+      "end": 72,
+      "status": "survived",
+      "execution": {
+        "state": "completed",
+        "exit_code": 0,
+        "duration": 1.61,
+        "output": "..                                                                       [100%]\n2 passed in 0.01s\n",
+        "tests": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 2,
+          "case_ids": [
+            "test_calculator::test_add",
+            "test_calculator::test_eligible"
+          ],
+          "skipped_ids": []
+        }
+      }
+    },
+    {
+      "id": "0f9966e526884268",
+      "file": "calculator.py",
+      "line": 5,
+      "column": 11,
+      "function": "eligible",
+      "operator": "comparison",
+      "original": "age >= 18",
+      "replacement": "(age > 18)",
+      "start": 63,
+      "end": 72,
+      "status": "survived",
+      "execution": {
+        "state": "completed",
+        "exit_code": 0,
+        "duration": 1.362,
+        "output": "..                                                                       [100%]\n2 passed in 0.01s\n",
+        "tests": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 2,
+          "case_ids": [
+            "test_calculator::test_add",
+            "test_calculator::test_eligible"
+          ],
+          "skipped_ids": []
+        }
+      }
+    },
+    {
+      "id": "2c7684e38a39386d",
+      "file": "calculator.py",
+      "line": 5,
+      "column": 18,
+      "function": "eligible",
+      "operator": "constant",
+      "original": "18",
+      "replacement": "(17)",
+      "start": 70,
+      "end": 72,
+      "status": "survived",
+      "execution": {
+        "state": "completed",
+        "exit_code": 0,
+        "duration": 1.513,
+        "output": "..                                                                       [100%]\n2 passed in 0.01s\n",
+        "tests": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 2,
+          "case_ids": [
+            "test_calculator::test_add",
+            "test_calculator::test_eligible"
+          ],
+          "skipped_ids": []
+        }
+      }
+    }
+  ],
+  "score": 33.33,
+  "counts": {
+    "survived": 4,
+    "killed": 2
+  },
+  "eligible": 6,
+  "coverage": 100.0,
+  "warnings": [],
+  "status": "completed",
+  "baseline": {
+    "state": "completed",
+    "exit_code": 0,
+    "duration": 1.776,
+    "output": "..                                                                       [100%]\n2 passed in 0.02s\n",
+    "tests": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2,
+      "case_ids": [
+        "test_calculator::test_add",
+        "test_calculator::test_eligible"
+      ],
+      "skipped_ids": []
+    }
+  },
+  "generated": 6,
+  "selected": 6,
+  "omitted": 0,
+  "duration": 6.582
+}

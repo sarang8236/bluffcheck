@@ -1,0 +1,13 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const parts=['app.js','git.js'].map(n=>fs.readFileSync('bluffcheck/web/'+n,'utf8').split("document.addEventListener('submit'")[0]);
+const ctx=vm.createContext({console});vm.runInContext(parts.join('\n'),ctx);const run=s=>vm.runInContext(s,ctx);
+assert(run('gitPage()').includes('GitHub Actions'));
+assert(run('gitPage()').includes('trust_project'));
+run(`gitData={github:'owner/repo',url:'https://github.com/owner/repo',branch:'<script>',head:'abcdef123456',merge_base:'123456abcdef',files:['<a>.py'],dirty:true}`);
+assert(run('gitResult()').includes('&lt;script&gt;'));
+assert(run('gitResult()').includes('&lt;a&gt;.py'));
+assert(run('gitResult()').includes('Analyze changed files'));
+assert(run(`gitEvidence({quality_gate:{passed:false,threshold:80,reasons:['Omitted']},score:100})`).includes('Gate failed'));
+run(`workflowText='a: <script>'`);assert(run('workflowResult()').includes('&lt;script&gt;'));
+assert(run(`pullsView([{number:1,title:'<img>',head:'x',base:'main',url:'https://github.com/owner/repo/pull/1'}])`).includes('&lt;img&gt;'));
+console.log('8 Git UI logic assertions passed');

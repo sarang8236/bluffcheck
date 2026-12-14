@@ -1,0 +1,20 @@
+{
+  "source": "def count_down(n):\n    while n > 0:\n        n = n - 1\n    return n\n",
+  "specification": "Count down positive integers to zero; non-positive input unchanged.",
+  "entrants": [
+    {
+      "label": "Positive",
+      "kind": "imported",
+      "tests": "from solution import count_down\ndef test_positive():\n    assert count_down(2)==0\n"
+    },
+    {
+      "label": "Both paths",
+      "kind": "imported",
+      "tests": "from solution import count_down\ndef test_values():\n    assert count_down(2)==0\n    assert count_down(-1)==-1\n"
+    }
+  ],
+  "trials": 1,
+  "max_mutants": 30,
+  "timeout": 5,
+  "workers": 2
+}

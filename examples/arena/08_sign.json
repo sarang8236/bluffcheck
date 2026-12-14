@@ -1,0 +1,20 @@
+{
+  "source": "def sign(n):\n    return n > 0\n",
+  "specification": "True only for positive numbers.",
+  "entrants": [
+    {
+      "label": "Basic suite",
+      "kind": "imported",
+      "tests": "from solution import sign\ndef test_positive():\n    assert sign(4) is True\n"
+    },
+    {
+      "label": "Boundary suite",
+      "kind": "imported",
+      "tests": "from solution import sign\ndef test_edges():\n    assert sign(-1) is False\n    assert sign(0) is False\n    assert sign(1) is True\n"
+    }
+  ],
+  "trials": 1,
+  "max_mutants": 30,
+  "timeout": 20,
+  "workers": 2
+}

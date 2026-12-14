@@ -1,0 +1,10 @@
+services:
+  demo:
+    build: .
+    command: ["bluffcheck", "run", "examples/weak", "--trust-project"]
+    network_mode: none
+    mem_limit: 512m
+    cpus: 2
+    pids_limit: 128
+    security_opt:
+      - no-new-privileges:true

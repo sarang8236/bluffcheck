@@ -1,0 +1,78 @@
+{
+  "warehouse": {
+    "status": "completed",
+    "score": 66.67,
+    "coverage": 100.0,
+    "counts": {
+      "killed": 2,
+      "survived": 1
+    },
+    "selected": 3,
+    "omitted": 0
+  },
+  "duplicate_detection": {
+    "status": "completed",
+    "score": 100.0,
+    "coverage": 100.0,
+    "counts": {
+      "killed": 2
+    },
+    "selected": 2,
+    "omitted": 0
+  },
+  "identity_drift": {
+    "status": "completed",
+    "score": 0.0,
+    "coverage": 100.0,
+    "counts": {
+      "execution_error": 3,
+      "survived": 1
+    },
+    "selected": 4,
+    "omitted": 0
+  },
+  "fixture_error": {
+    "status": "completed",
+    "score": null,
+    "coverage": 100.0,
+    "counts": {
+      "execution_error": 2
+    },
+    "selected": 2,
+    "omitted": 0
+  },
+  "no_mutations": {
+    "status": "completed",
+    "score": null,
+    "coverage": 100.0,
+    "counts": {},
+    "selected": 0,
+    "omitted": 0
+  },
+  "unicode_boundary": {
+    "status": "completed",
+    "score": 100.0,
+    "coverage": 100.0,
+    "counts": {
+      "killed": 6
+    },
+    "selected": 6,
+    "omitted": 0
+  },
+  "broken_baseline": {
+    "status": "baseline_failed",
+    "score": null,
+    "coverage": null,
+    "counts": {},
+    "selected": null,
+    "omitted": null
+  },
+  "07_shipping.json": {
+    "Basic suite": 44.44,
+    "Boundary suite": 100.0
+  },
+  "08_sign.json": {
+    "Basic suite": 25.0,
+    "Boundary suite": 100.0
+  }
+}

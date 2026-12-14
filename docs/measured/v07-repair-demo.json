@@ -1,0 +1,140 @@
+{
+  "before": {
+    "score": 25.0,
+    "coverage": 100.0,
+    "counts": {
+      "survived": 3,
+      "killed": 1
+    },
+    "eligible": 4
+  },
+  "after": {
+    "score": 75.0,
+    "coverage": 100.0,
+    "counts": {
+      "survived": 1,
+      "killed": 3
+    },
+    "eligible": 4
+  },
+  "repair": {
+    "status": "verified",
+    "mutant_id": "fa48780cb6a05520",
+    "attempted_inputs": 11,
+    "verified": true,
+    "note": "Observed behavior is not a specification. Review expected values before applying. Search is bounded; no witness is not proof of equivalence.",
+    "file": "eligibility.py",
+    "function": "eligible",
+    "original": "age >= 18",
+    "replacement": "(age > 18)",
+    "parameters": [
+      "age"
+    ],
+    "source_sha256": "e56480e9494bf95633e6ccb0baa155952c8dbee4d0330b669f23ef6e676cc7bb",
+    "planned_inputs": 11,
+    "before_original": {
+      "state": "completed",
+      "exit_code": 0,
+      "duration": 2.093,
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 1,
+        "case_ids": [
+          "test_eligibility::test_adult"
+        ],
+        "case_outcomes": {
+          "test_eligibility::test_adult": "passed"
+        },
+        "skipped_ids": []
+      }
+    },
+    "before_mutant": {
+      "state": "completed",
+      "exit_code": 0,
+      "duration": 2.143,
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 1,
+        "case_ids": [
+          "test_eligibility::test_adult"
+        ],
+        "case_outcomes": {
+          "test_eligibility::test_adult": "passed"
+        },
+        "skipped_ids": []
+      }
+    },
+    "differing_inputs": 1,
+    "witness": {
+      "inputs": [
+        18
+      ],
+      "original": {
+        "type": "bool",
+        "value": true
+      },
+      "mutant": {
+        "type": "bool",
+        "value": false
+      }
+    },
+    "after_original": {
+      "state": "completed",
+      "exit_code": 0,
+      "duration": 2.138,
+      "tests": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 2,
+        "case_ids": [
+          "test_bluffcheck_fa48780cb6a05520::test_bluffcheck_fa48780cb6a05520",
+          "test_eligibility::test_adult"
+        ],
+        "case_outcomes": {
+          "test_bluffcheck_fa48780cb6a05520::test_bluffcheck_fa48780cb6a05520": "passed",
+          "test_eligibility::test_adult": "passed"
+        },
+        "skipped_ids": []
+      }
+    },
+    "after_mutant": {
+      "state": "completed",
+      "exit_code": 1,
+      "duration": 2.037,
+      "tests": {
+        "tests": 2,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 1,
+        "case_ids": [
+          "test_bluffcheck_fa48780cb6a05520::test_bluffcheck_fa48780cb6a05520",
+          "test_eligibility::test_adult"
+        ],
+        "case_outcomes": {
+          "test_bluffcheck_fa48780cb6a05520::test_bluffcheck_fa48780cb6a05520": "failed",
+          "test_eligibility::test_adult": "passed"
+        },
+        "skipped_ids": []
+      }
+    },
+    "test_path": "test_bluffcheck_fa48780cb6a05520.py",
+    "test_code": "# BluffCheck: review observed expected behavior before adopting.\nfrom eligibility import eligible as target\n\ndef test_bluffcheck_fa48780cb6a05520():\n    actual = target(18)\n    assert type(actual).__name__ == 'bool'\n    assert actual == True\n",
+    "patch": "diff --git a/test_bluffcheck_fa48780cb6a05520.py b/test_bluffcheck_fa48780cb6a05520.py\nnew file mode 100644\n--- /dev/null\n+++ b/test_bluffcheck_fa48780cb6a05520.py\n@@ -0,0 +1,7 @@\n+# BluffCheck: review observed expected behavior before adopting.\n+from eligibility import eligible as target\n+\n+def test_bluffcheck_fa48780cb6a05520():\n+    actual = target(18)\n+    assert type(actual).__name__ == 'bool'\n+    assert actual == True\n",
+    "comparison": {
+      "before": "survived",
+      "after": "killed",
+      "scope": "One selected mutant; not a repository-wide mutation score."
+    }
+  },
+  "git_apply_check": "passed",
+  "git_apply": "passed"
+}

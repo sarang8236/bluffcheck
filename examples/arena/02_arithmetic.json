@@ -1,0 +1,20 @@
+{
+  "source": "def total(price, quantity):\n    return price * quantity + 5\n",
+  "specification": "Total is unit price times quantity plus fixed fee 5.",
+  "entrants": [
+    {
+      "label": "Single input",
+      "kind": "imported",
+      "tests": "from solution import total\ndef test_one():\n    assert total(1,1)==6\n"
+    },
+    {
+      "label": "Diverse inputs",
+      "kind": "imported",
+      "tests": "from solution import total\ndef test_values():\n    assert total(3,7)==26\n    assert total(0,9)==5\n    assert total(2,1)==7\n"
+    }
+  ],
+  "trials": 1,
+  "max_mutants": 30,
+  "timeout": 20,
+  "workers": 2
+}

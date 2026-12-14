@@ -1,0 +1,204 @@
+{
+  "examples": [
+    {
+      "project": "billing",
+      "status": "completed",
+      "score": 100.0,
+      "coverage": 100.0,
+      "counts": {
+        "killed": 6
+      },
+      "selected": 6,
+      "duplicate_groups": 1,
+      "review_candidates": 1
+    },
+    {
+      "project": "eligibility",
+      "status": "completed",
+      "score": 25.0,
+      "coverage": 100.0,
+      "counts": {
+        "survived": 3,
+        "killed": 1
+      },
+      "selected": 4,
+      "duplicate_groups": 0,
+      "review_candidates": 0
+    },
+    {
+      "project": "inventory",
+      "status": "completed",
+      "score": 33.33,
+      "coverage": 75.0,
+      "counts": {
+        "killed": 2,
+        "not_covered": 4
+      },
+      "selected": 6,
+      "duplicate_groups": 0,
+      "review_candidates": 0
+    },
+    {
+      "project": "order_sensitive",
+      "status": "completed",
+      "score": 25.0,
+      "coverage": 100.0,
+      "counts": {
+        "survived": 3,
+        "killed": 1
+      },
+      "selected": 4,
+      "duplicate_groups": 0,
+      "review_candidates": 0
+    },
+    {
+      "project": "shipping",
+      "status": "completed",
+      "score": 90.0,
+      "coverage": 100.0,
+      "counts": {
+        "survived": 1,
+        "killed": 9
+      },
+      "selected": 10,
+      "duplicate_groups": 0,
+      "review_candidates": 0
+    },
+    {
+      "project": "unicode",
+      "status": "completed",
+      "score": 100.0,
+      "coverage": 100.0,
+      "counts": {
+        "killed": 7
+      },
+      "selected": 7,
+      "duplicate_groups": 0,
+      "review_candidates": 1
+    }
+  ],
+  "shipping_experiment": {
+    "trials": [
+      {
+        "label": "Standard",
+        "status": "completed",
+        "duration": 8.466,
+        "score": 80.0,
+        "counts": {
+          "survived": 1,
+          "killed": 4
+        },
+        "selected": 5,
+        "omitted": 5,
+        "comparable": true,
+        "speedup": 1.0,
+        "turbo": {},
+        "differences": []
+      },
+      {
+        "label": "Turbo \u00b7 cold cache",
+        "status": "completed",
+        "duration": 11.606,
+        "score": 80.0,
+        "counts": {
+          "survived": 1,
+          "killed": 4
+        },
+        "selected": 5,
+        "omitted": 5,
+        "comparable": true,
+        "speedup": 0.73,
+        "turbo": {
+          "cache_enabled": true,
+          "cache_hits": 0,
+          "executed_mutants": 5,
+          "prioritized_mutants": 0,
+          "fallback_mutants": 5,
+          "rejected_priorities": 5,
+          "priority_checks": 2,
+          "mapped_lines": 7,
+          "note": "Turbo prioritizes tests with observed line coverage and stops on the first failure. Each priority group is checked on the original project before fresh mutation execution; order-dependent mutant behavior can still differ. Use a fresh standard run for release gates. Cache reuse assumes deterministic, self-contained tests and unchanged external dependencies."
+        },
+        "differences": []
+      },
+      {
+        "label": "Turbo \u00b7 warm cache",
+        "status": "completed",
+        "duration": 2.459,
+        "score": 80.0,
+        "counts": {
+          "survived": 1,
+          "killed": 4
+        },
+        "selected": 5,
+        "omitted": 5,
+        "comparable": true,
+        "speedup": 3.44,
+        "turbo": {
+          "cache_enabled": true,
+          "cache_hits": 5,
+          "executed_mutants": 0,
+          "prioritized_mutants": 0,
+          "fallback_mutants": 5,
+          "rejected_priorities": 5,
+          "priority_checks": 0,
+          "mapped_lines": 7,
+          "note": "Turbo prioritizes tests with observed line coverage and stops on the first failure. Each priority group is checked on the original project before fresh mutation execution; order-dependent mutant behavior can still differ. Use a fresh standard run for release gates. Cache reuse assumes deterministic, self-contained tests and unchanged external dependencies."
+        },
+        "differences": []
+      }
+    ],
+    "redundancy": {
+      "observed_mutants": 5,
+      "excluded_incomplete": 0,
+      "detected_mutants": 4,
+      "baseline_passing_tests": 3,
+      "selected_tests": [
+        "test_shipping::test_light",
+        "test_shipping::test_heavy"
+      ],
+      "candidates": [],
+      "no_observed_kills": [
+        "test_shipping::test_slow_unrelated"
+      ],
+      "identical_detection_groups": [],
+      "matrix": [
+        {
+          "test": "test_shipping::test_heavy",
+          "kills": [
+            "71e19b4882f1791a",
+            "931261557a26130d"
+          ]
+        },
+        {
+          "test": "test_shipping::test_light",
+          "kills": [
+            "71e19b4882f1791a",
+            "ccd52487d7cebb5a",
+            "fbd8929d8d259f4e"
+          ]
+        },
+        {
+          "test": "test_shipping::test_slow_unrelated",
+          "kills": []
+        }
+      ],
+      "note": "Greedy set cover preserves detection of observed mutants only. It is not necessarily a minimum set, and never proves that a test can be deleted. Full-suite failures with missing outcomes are excluded."
+    },
+    "equivalence": {
+      "rows": [
+        {
+          "id": "0bc08f1310c43574",
+          "file": "shipping.py",
+          "line": 2,
+          "operator": "constant",
+          "reason": "Survived existing tests; equivalence is unknown.",
+          "candidate": false
+        }
+      ],
+      "note": "Only identical expression ASTs are flagged as candidates. Other survivors are unproven. No results are excluded or rescored."
+    },
+    "note": "Turbo prioritizes tests with observed line coverage and stops on the first failure. Each priority group is checked on the original project before fresh mutation execution; order-dependent mutant behavior can still differ. Use a fresh standard run for release gates. Cache reuse assumes deterministic, self-contained tests and unchanged external dependencies. One trial per mode, same snapshot and worker count. Speedups only shown for matching fully resolved selected outcomes; omitted mutants remain omitted."
+  },
+  "measurement_environment": "Linux, Python 3.13.5; sequential single-trial comparison after regression and targeted test runs; wall-clock timing varies by system."
+}

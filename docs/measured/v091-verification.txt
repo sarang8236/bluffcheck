@@ -1,0 +1,13 @@
+BluffCheck v0.9.1 verification (Linux, Python 3.13)
+Original v0.8 regression: 71 passed in 159.34s
+Combined Python suite: 81 passed in 170.75s (exit 0)
+Frontend: 76 assertions (13 core + 14 lab + 8 Git + 11 repair + 12 Turbo + 18 Arena)
+All JS syntax checks passed.
+Six real example manifests executed, exit 0. See arena-examples.json.
+CLI real eligibility example, exit 0. See v091-eligibility-evidence.json.
+Wheel bluffcheck-0.9.1-py3-none-any.whl built successfully; Arena assets verified.
+Original engine/Turbo/repair/Git/labs.py/base style/logo byte-identical to v0.8.0.
+Browser smoke: ERR_BLOCKED_BY_ADMINISTRATOR at localhost; not an end-to-end pass.
+Ollama transport/response handling mocked; no live model inference measured.
+Windows launchers not run in this Linux environment.
+Actual v0.8 archive upgrade/rollback passed; environment/Git/unknown file markers preserved.

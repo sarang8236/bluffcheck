@@ -1,0 +1,20 @@
+{
+  "source": "def access(is_admin, active):\n    return is_admin and active\n",
+  "specification": "Only active administrators may access.",
+  "entrants": [
+    {
+      "label": "Positive only",
+      "kind": "imported",
+      "tests": "from solution import access\ndef test_access():\n    assert access(True,True) is True\n"
+    },
+    {
+      "label": "Truth table",
+      "kind": "imported",
+      "tests": "from solution import access\ndef test_all():\n    for a,b in [(True,True),(True,False),(False,True),(False,False)]:\n        assert access(a,b) is (a and b)\n"
+    }
+  ],
+  "trials": 1,
+  "max_mutants": 30,
+  "timeout": 20,
+  "workers": 2
+}
