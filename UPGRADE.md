@@ -1,4 +1,4 @@
-# Upgrade to v1.0.1 without reinstalling everything
+# Upgrade to v1.0.2 without reinstalling everything
 
 This patch builds on the user-provided v1.0.0 UI redesign. The repaired manifest supports upgrades from either the original or redesigned v1.0.0 installation. It preserves existing workflows.
 
@@ -12,7 +12,7 @@ This patch builds on the user-provided v1.0.0 UI redesign. The repaired manifest
 ```
 
 3. The updater verifies the release manifest (file integrity, not cryptographic publisher authentication), backs up all overwritten files to a sibling directory, then copies release-managed source files. It does not touch `.venv`, `.git`, local history, or unknown files. It can overwrite your edited source, docs and workflow files; they are saved in the backup. It does not remove stale files from earlier releases. Copy any changes you need from the backup after reviewing them. Do not run concurrent upgrades or interrupt the copy. The script attempts to restore changes if a copy fails; unexpected OS/power failures may need manual recovery from the backup.
-4. In the ORIGINAL project folder, run `Setup BluffCheck.cmd`. It reuses the existing environment and installs/reconciles the current package. It may download changed dependencies or build requirements; dependencies already compatible normally stay installed. No new runtime dependencies were added in v1.0.1. Then run `Start BluffCheck.cmd`.
+4. In the ORIGINAL project folder, run `Setup BluffCheck.cmd`. It reuses the existing environment and installs/reconciles the current package. It may download changed dependencies or build requirements; dependencies already compatible normally stay installed. No new runtime dependencies were added in v1.0.2. Then run `Start BluffCheck.cmd`.
 5. Verify `python -m bluffcheck.cli --version` with the environment active. Run regression tests using `uv pip install --python ".venv\Scripts\python.exe" -e ".[dev]"` then `.venv\Scripts\python.exe -m pytest -q`.
 
 ## Rollback

@@ -11,7 +11,8 @@ SHA = re.compile(r'[0-9a-fA-F]{40}')
 
 def git(root, *args, optional=False):
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith('GIT_')}
-    env.update(GIT_OPTIONAL_LOCKS='0', GIT_TERMINAL_PROMPT='0', GIT_CONFIG_NOSYSTEM='1')
+    # Match normal Git line-ending conversion, including system core.autocrlf.
+    env.update(GIT_OPTIONAL_LOCKS='0', GIT_TERMINAL_PROMPT='0')
     try:
         p = subprocess.run(['git', '-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null', '-C', str(root), *args], capture_output=True, timeout=15, env=env)
     except FileNotFoundError as e:

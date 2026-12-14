@@ -189,7 +189,7 @@ def execute(root, timeout, cancel, coverage_path=None, *, turbo_contexts=False, 
 
 def _execute(args, root, timeout, cancel, junit, *, plugin=False):
     env = {k:v for k,v in os.environ.items() if k in {'PATH','SYSTEMROOT','WINDIR','TEMP','TMP','TMPDIR','LANG','LC_ALL','LD_LIBRARY_PATH','VIRTUAL_ENV'}}
-    env.update(PYTHONPATH=os.pathsep.join([str(root), str(root/'src')]), PYTHONDONTWRITEBYTECODE='1', PYTEST_DISABLE_PLUGIN_AUTOLOAD='1')
+    env.update(PYTHONPATH=os.pathsep.join([str(root), str(root/'src')]), PYTHONDONTWRITEBYTECODE='1', PYTEST_DISABLE_PLUGIN_AUTOLOAD='1', PYTHONUTF8='1', PYTHONIOENCODING='utf-8')
     if plugin: env['PYTHONPATH'] += os.pathsep + str(Path(__file__).resolve().parent)
     start = time.monotonic()
     with tempfile.TemporaryFile() as log:
@@ -273,10 +273,12 @@ def analyze(project, *, scope='.', workers=2, timeout=15, max_mutants=100, ignor
         return report
     if cancel.is_set(): return finish('cancelled')
     with tempfile.TemporaryDirectory(prefix='bluffcheck-') as temp:
-        base = Path(temp)/'base'; progress(stage='preparing',done=0,total=0); snapshot(root,base)
+        temp = Path(temp).resolve()  # Windows TEMP may use an 8.3 alias.
+        base = temp/'base'; progress(stage='preparing',done=0,total=0); snapshot(root,base)
         progress(stage='baseline',done=0,total=0)
         covfile = Path(temp)/'coverage.data'
-        baseline_root = Path(temp)/'baseline'; snapshot(base,baseline_root)
+        baseline_root = temp/'baseline'; snapshot(base,baseline_root)
+        baseline_root = baseline_root.resolve()
         baseline = execute(baseline_root,timeout,cancel,covfile,turbo_contexts=True) if turbo else execute(baseline_root,timeout,cancel,covfile)
         if turbo and (baseline['state']=='completed' and baseline['exit_code']!=0):
             # Unsupported coverage configuration or plugin conflicts: retry without contexts on a fresh copy.

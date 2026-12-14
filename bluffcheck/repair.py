@@ -40,6 +40,7 @@ def _target(root, report, mutant_id):
     rows=[r for r in report.get('results',[]) if r.get('id')==mutant_id]
     if report.get('status')!='completed' or len(rows)!=1 or rows[0].get('status')!='survived':
         raise ValueError('Select a surviving mutant from a completed analysis.')
+    root=Path(root).resolve()
     row=rows[0]; file=row['file']; p=root/file
     if not p.resolve().is_relative_to(root) or not p.is_file(): raise ValueError('Source file missing from current project.')
     source,encoding=read_source(p)
@@ -130,7 +131,7 @@ def repair(project,report,mutant_id,*,limit=64,timeout=15,cancel=None,progress=N
     out={'status':'inconclusive','mutant_id':mutant_id,'attempted_inputs':0,'verified':False,'note':'Observed behavior is not a specification. Review expected values before applying. Search is bounded; no witness is not proof of equivalence.'}
     def stop(reason): out['reason']=reason;out['status']='cancelled' if cancel.is_set() else 'inconclusive';return out
     with tempfile.TemporaryDirectory(prefix='bluffcheck-repair-') as tmp:
-        tmp=Path(tmp);base=tmp/'base';snapshot(root,base)
+        tmp=Path(tmp).resolve();base=tmp/'base';snapshot(root,base)
         m,source,encoding,fn,module,args=_target(base,report,mutant_id)
         changed=source[:m.start]+m.replacement+source[m.end:];compile(changed,m.file,'exec')
         out.update(file=m.file,function=m.function,original=m.original,replacement=m.replacement,parameters=[a.arg for a in args],source_sha256=hashlib.sha256(source.encode()).hexdigest())

@@ -1,3 +1,10 @@
+## 1.0.2 — Windows compatibility
+
+- Normalize temporary project paths for coverage and verified test repair.
+- Preserve Git system line-ending settings during repository inspection.
+- Use explicit UTF-8 for test source and subprocess output.
+- Add regression coverage for path aliases and Git CRLF handling.
+
 ## 1.0.1 — redesigned UI maintenance
 
 - Keep the supplied light/indigo interface, dark theme and logo; correct font registration, CSS overrides, contrast and responsive constraints.

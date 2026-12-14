@@ -1,3 +1,9 @@
+# BluffCheck 1.0.2 — Windows compatibility patch
+
+First public CI run: Ubuntu and the mutation smoke gate passed; Windows passed 87 of 103 tests. This patch addresses temporary path aliases, UTF-8 and Git system line-ending configuration. Windows CI must verify the patch before tagging a release. See [compatibility notes](docs/WINDOWS_COMPAT.md).
+
+## Historical 1.0.1 status
+
 # BluffCheck 1.0.1 — redesigned release candidate
 
 Verification: 103 Python tests, 90 frontend logic assertions and nine deterministic release scenarios passed. Full browser and Windows acceptance remain pending. Feature freeze remains in effect. This is a maintenance patch on the uploaded redesign. See [the current audit](docs/REDESIGN_AUDIT.md) for actual validation and open acceptance checks.

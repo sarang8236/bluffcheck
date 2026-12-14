@@ -18,8 +18,8 @@ def test_invalid_authority(client,host):
 
 def test_browser_security_headers(client):
     response=client.get('/')
-    assert response.status_code==200 and 'v1.0.1' in response.text
-    assert __version__=='1.0.1'
+    assert response.status_code==200 and 'v1.0.2' in response.text
+    assert __version__=='1.0.2'
     assert "script-src 'self'" in response.headers['content-security-policy']
     assert 'unsafe-eval' not in response.headers['content-security-policy']
     assert response.headers['cross-origin-resource-policy']=='same-origin'

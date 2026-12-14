@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "bluffcheck"
-version = "1.0.1"
+version = "1.0.2"
 description = "Local-first mutation testing for Python and pytest"
 requires-python = ">=3.10"
 dependencies = ["pytest>=7,<10", "coverage>=7,<8", "fastapi>=0.110,<1", "uvicorn>=0.27,<1", "reportlab>=4,<5", "psutil>=5.9,<8"]

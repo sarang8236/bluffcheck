@@ -20,7 +20,7 @@ def test_plan_deterministic_and_unicode(tmp_path):
     (tmp_path/'m.py').write_text('def f(é):\n    return é + 1\n',encoding='utf-8')
     (tmp_path/'test_m.py').write_text('assert 1 == 1')
     a,w=plan(tmp_path); b,_=plan(tmp_path); assert a==b and not w and all(x.file=='m.py' for x in a)
-    source=(tmp_path/'m.py').read_text(); assert any(x.original=='é + 1' for x in a)
+    source=(tmp_path/'m.py').read_text(encoding='utf-8'); assert any(x.original=='é + 1' for x in a)
     for m in a: compile(source[:m.start]+m.replacement+source[m.end:],'m.py','exec')
 
 def test_scope_escape(tmp_path):

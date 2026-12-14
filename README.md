@@ -5,7 +5,7 @@
   <p>Local-first mutation testing for Python and pytest.</p>
 </div>
 
-![Version](https://img.shields.io/badge/version-1.0.1-6366f1)
+![Version](https://img.shields.io/badge/version-1.0.2-6366f1)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)
 ![License](https://img.shields.io/badge/license-MIT-green)
 [![CI](https://github.com/sarang8236/bluffcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/sarang8236/bluffcheck/actions/workflows/ci.yml)
@@ -92,7 +92,7 @@ node scripts/redesign_ui_test.cjs
 
 The Windows CMD equivalent of the installation command uses double quotes around `.[dev]`. Node.js is only needed for frontend development checks.
 
-The v1.0.1 release recorded 103 passing Python tests, 90 frontend logic assertions and nine deterministic release scenarios in its Linux verification environment. See the [verification log](docs/measured/v101-verification.txt). GitHub Actions runs the regression suite on Windows and Ubuntu; its badge reflects actual CI status.
+The v1.0.1 release recorded 103 passing Python tests, 90 frontend logic assertions and nine deterministic release scenarios in its Linux verification environment. See the [verification log](docs/measured/v101-verification.txt). GitHub Actions runs the regression suite on Windows and Ubuntu; its badge reflects actual CI status. See [Windows compatibility notes](docs/WINDOWS_COMPAT.md) for the 1.0.2 patch.
 
 ## Project layout
 
